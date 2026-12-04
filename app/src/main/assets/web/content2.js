@@ -361,9 +361,14 @@ $$\frac{\partial s^*}{\partial \theta} = -\frac{\partial^2 u/\partial s\,\partia
 <tr><td>Private information</td><td>Bayesian NE, signalling, screening</td><td>9</td></tr>
 <tr><td>Large populations, learning</td><td>ESS, replicator dynamics</td><td>10</td></tr>
 <tr><td>Binding agreements</td><td>Core, Shapley value, Nash bargaining</td><td>11</td></tr>
-<tr><td>Designing rules</td><td>Auctions, mechanism design</td><td>12</td></tr></table>
+<tr><td>Designing rules</td><td>Auctions, mechanism design</td><td>12</td></tr>
+<tr><td>Several equilibria, a shared signal, or “unreasonable” equilibria</td><td>Correlated equilibrium, refinements, computing equilibria</td><td>13</td></tr>
+<tr><td>Private information revealed over time</td><td>Perfect Bayesian equilibrium, reputation, cheap talk, persuasion</td><td>14</td></tr>
+<tr><td>Negotiation over time, matching, traffic and networks</td><td>Rubinstein bargaining, stable matching, potential games</td><td>15</td></tr>
+<tr><td>Writing your own research</td><td>Building a model, payoffs from data</td><td>16</td></tr></table>
+<p><b>Where to go next:</b> if you want to know what happens when players <i>learn</i> step by step instead of jumping to an equilibrium (cycles, chaos and how to control them), continue with the companion app <b>Strategic Chaos Steps</b>. For the mathematics of chaos itself, see <b>Chaos Theory Steps</b>.</p>
 <p><b>Next steps:</b> re-take the quizzes you found hard, open the Formulas tab as a study sheet, and try modelling one real situation from your own work using the recipe in the previous lesson.</p>
-<p class="tip">Suggested reading: Dixit, Skeath &amp; McAdams, <i>Games of Strategy</i>; Gibbons, <i>Game Theory for Applied Economists</i>; Osborne, <i>An Introduction to Game Theory</i>.</p>`,
+<p class="tip">Suggested reading: Dixit, Skeath &amp; McAdams, <i>Games of Strategy</i>; Gibbons, <i>Game Theory for Applied Economists</i>; Osborne, <i>An Introduction to Game Theory</i>; for Level 3, Osborne &amp; Rubinstein, <i>A Course in Game Theory</i>, and Roth &amp; Sotomayor, <i>Two-Sided Matching</i>.</p>`,
       formulas: [],
       quiz: [
         { q: "A government wants firms to reveal their true costs. Which area helps most?", options: ["Evolutionary games", "Mechanism design", "Zero-sum games", "Matching Pennies"], a: 1, why: "Designing rules that make truth-telling optimal is mechanism design." },
