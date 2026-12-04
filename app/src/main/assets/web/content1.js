@@ -29,13 +29,84 @@ $$G = (N,\ \{S_i\}_{i\in N},\ \{u_i\}_{i\in N})$$
 <table class="payoff"><tr><th></th><th>B: ₱120</th><th>B: ₱150</th></tr>
 <tr><th>A: ₱120</th><td>(6, 6)</td><td>(9, 3)</td></tr>
 <tr><th>A: ₱150</th><td>(3, 9)</td><td>(8, 8)</td></tr></table>
-<p>Read the cell (A: ₱120, B: ₱150): Shop A earns 9 and Shop B earns 3 (thousand pesos), because A undercuts B and takes most customers.</p>
-<p>Try the explorer below. Change any number and watch which cells are highlighted; we will learn what the highlights mean in Module 3.</p>`,
+<p>Read the cell (A: ₱120, B: ₱150): Shop A earns 9 and Shop B earns 3 (thousand pesos per day), because A undercuts B and takes most customers.</p>
+<div class="derive"><h4>Where do 6, 9, 3 and 8 come from?</h4>
+<p>A payoff is never just a number someone made up: it is the result of a calculation. Here the payoff is daily profit:</p>
+$$\text{profit} = (\text{price} - \text{cost}) \times \text{number of customers}$$
+<p><b>Step 1: margin per cup.</b> Each cup costs the shop ₱100 (beans, milk, cup, staff time). At ₱120 the shop keeps ₱20 per cup; at ₱150 it keeps ₱50.</p>
+<p><b>Step 2: customers.</b> Estimate how many customers each shop gets in each situation:</p>
+<table class="tbl small"><tr><th>Situation</th><th>Shop A</th><th>Shop B</th><th>Why</th></tr>
+<tr><td>Both ₱120</td><td>300</td><td>300</td><td>Same price: they split the market</td></tr>
+<tr><td>Both ₱150</td><td>160</td><td>160</td><td>Higher price: fewer people buy coffee</td></tr>
+<tr><td>A ₱120, B ₱150</td><td>450</td><td>60</td><td>Most customers walk to the cheaper shop</td></tr></table>
+<p><b>Step 3: multiply.</b></p>
+<table class="tbl small"><tr><th>Cell</th><th>Shop A</th><th>Shop B</th></tr>
+<tr><td>₱120 / ₱120</td><td>20 × 300 = 6,000</td><td>20 × 300 = 6,000</td></tr>
+<tr><td>₱120 / ₱150</td><td>20 × 450 = <b>9,000</b></td><td>50 × 60 = <b>3,000</b></td></tr>
+<tr><td>₱150 / ₱120</td><td>50 × 60 = 3,000</td><td>20 × 450 = 9,000</td></tr>
+<tr><td>₱150 / ₱150</td><td>50 × 160 = 8,000</td><td>50 × 160 = 8,000</td></tr></table>
+<p>Written in thousands, that is exactly the matrix above. The <b>9</b> is the shop that undercuts and wins most customers; the <b>3</b> is the shop left with the high price and few buyers.</p></div>
+<p class="tip">The customer numbers here are an illustrative assumption. In a real study they come from sales records, a customer survey ("would you switch shops for ₱30?") or a demand model. The next lessons show more examples, and the <b>Payoff builder</b> in lesson 3 lets you change every assumption.</p>
+<p>Try the explorer below. Change any number and watch which cells are highlighted; we will learn what the highlights mean in Module 3. Tap <b>ⓘ Where do these numbers come from?</b> under any table for its derivation.</p>`,
       widget: "matrix", widgetOpts: { preset: "price" },
       formulas: [{ name: "Cell of a payoff matrix", tex: R`\big(u_1(s_1,s_2),\ u_2(s_1,s_2)\big)` }],
       quiz: [
         { q: "In the cell (9, 3) above, who gets 9?", options: ["The row player (Shop A)", "The column player (Shop B)", "Both", "Neither"], a: 0, why: "By convention the first number is the row player's payoff." },
-        { q: "A payoff matrix is the usual way to show a game that is…", options: ["Sequential", "Simultaneous with few strategies", "Infinite", "Cooperative only"], a: 1, why: "Matrices suit simultaneous-move games with a small number of strategies; sequential games use trees." }
+        { q: "A payoff matrix is the usual way to show a game that is…", options: ["Sequential", "Simultaneous with few strategies", "Infinite", "Cooperative only"], a: 1, why: "Matrices suit simultaneous-move games with a small number of strategies; sequential games use trees." },
+        { q: "Why does Shop B earn 3 (thousand) when A charges ₱120 and B charges ₱150?", options: ["(150 − 100) × 60 = 3,000", "(120 − 100) × 150 = 3,000", "150 × 20 = 3,000", "It was chosen at random"], a: 0, why: "B keeps ₱50 per cup but only 60 customers stay, so 50 × 60 = ₱3,000." }
+      ] },
+    { id: "m1l2b", title: "Where do payoff numbers come from?",
+      body: R`<p>Every payoff answers one question: <b>how good is this outcome for this player?</b> There are four common ways to measure that, and each gives you a recipe for building the table.</p>
+<table class="tbl"><tr><th>Type of payoff</th><th>How you get the number</th><th>Example in this course</th></tr>
+<tr><td>💰 Money</td><td>Calculate it: profit = (price − cost) × quantity</td><td>Pricing game, Cournot, resorts</td></tr>
+<tr><td>📦 Physical outcomes</td><td>Count or measure: years, kilograms, passengers, minutes</td><td>Prisoner's Dilemma, Stag Hunt</td></tr>
+<tr><td>🎯 Probabilities</td><td>Estimate from data: successes ÷ attempts</td><td>Penalty kicks</td></tr>
+<tr><td>⭐ Rankings</td><td>Rank the outcomes: best = highest number</td><td>Battle of the Sexes, Chicken</td></tr></table>
+
+<div class="derive"><h4>Example 1 (money): two Boracay resorts</h4>
+<p>Two 100-room resorts choose a room rate of ₱3,500 or ₱5,000 per night. Each occupied room costs ₱1,500 (cleaning, breakfast, power, booking commission), so the margin is ₱2,000 or ₱3,500.</p>
+<table class="tbl small"><tr><th>Situation</th><th>Rooms sold</th><th>Profit per night</th></tr>
+<tr><td>Both ₱3,500</td><td>70 each</td><td>2,000 × 70 = ₱140,000 each</td></tr>
+<tr><td>Both ₱5,000</td><td>45 each</td><td>3,500 × 45 = ₱157,500 each</td></tr>
+<tr><td>One at ₱3,500, one at ₱5,000</td><td>90 and 25</td><td>2,000 × 90 = ₱180,000 and 3,500 × 25 = ₱87,500</td></tr></table>
+<table class="payoff"><tr><th>₱ thousand</th><th>B: ₱3,500</th><th>B: ₱5,000</th></tr>
+<tr><th>A: ₱3,500</th><td>(140, 140)</td><td>(180, 87.5)</td></tr>
+<tr><th>A: ₱5,000</th><td>(87.5, 180)</td><td>(157.5, 157.5)</td></tr></table>
+<p>Because 180 &gt; 157.5 &gt; 140 &gt; 87.5, this is a <b>price war</b> (Prisoner's Dilemma): both resorts cut to ₱3,500 and earn 140 instead of 157.5.</p></div>
+
+<div class="derive"><h4>Example 2 (physical outcomes): two tricycle drivers</h4>
+<p>Two drivers choose where to wait. The market terminal has about 60 passengers per hour; the school gate has about 40. If both wait at the same place they share the passengers.</p>
+<table class="payoff"><tr><th>passengers/hour</th><th>Driver 2: Market</th><th>Driver 2: School</th></tr>
+<tr><th>Driver 1: Market</th><td>(30, 30)</td><td>(60, 40)</td></tr>
+<tr><th>Driver 1: School</th><td>(40, 60)</td><td>(20, 20)</td></tr></table>
+<p>The equilibria are (Market, School) and (School, Market): the drivers do best by <b>splitting up</b>. If each passenger pays ₱15, multiply every number by 15 to get pesos per hour; the equilibria do not change.</p></div>
+
+<div class="derive"><h4>Example 3 (probabilities): penalty kicks from data</h4>
+<p>Suppose a league recorded 200 kicks in each situation. Divide goals by attempts:</p>
+<table class="tbl small"><tr><th>Kick / Dive</th><th>Goals</th><th>Probability of a goal</th></tr>
+<tr><td>Left / Left</td><td>120 of 200</td><td>0.60</td></tr>
+<tr><td>Left / Right</td><td>190 of 200</td><td>0.95</td></tr>
+<tr><td>Right / Left</td><td>180 of 200</td><td>0.90</td></tr>
+<tr><td>Right / Right</td><td>140 of 200</td><td>0.70</td></tr></table>
+<p>These are the numbers used in Module 4. The goalie's payoff is 1 minus the goal probability.</p></div>
+
+<div class="derive"><h4>Example 4 (rankings): where to eat</h4>
+<p>Two friends want to eat together, but one prefers Jollibee and the other Mang Inasal. Each ranks the outcomes: together at my favourite = <b>2</b>, together at the other's favourite = <b>1</b>, apart = <b>0</b>. These numbers only record the <b>order</b> of preferences; this is the Battle of the Sexes in Module 3.</p></div>
+
+<h4>Five rules for using payoff numbers</h4>
+<ol><li><b>For pure equilibria and dominance, only the order matters.</b> Replace 9, 8, 6, 3 by 100, 50, 10, 1 and the ★ cells stay the same.</li>
+<li><b>For mixed strategies, expected payoffs and welfare, the sizes matter.</b> In the restaurant game, changing the top payoff from 2 to 3 keeps the same pure equilibria but changes the mixed one (q* moves from 1/3 to 1/4).</li>
+<li><b>Changing units changes nothing strategic.</b> Pesos or thousands of pesos, hours or minutes: multiplying a player's payoffs by a positive number, or adding the same amount to all of them, gives the same equilibria.</li>
+<li><b>Include everything the player cares about.</b> A shop also cares about rent, risk or reputation; leave something important out and the predicted equilibrium can be wrong.</li>
+<li><b>Say where each number comes from:</b> data, a formula or an assumption. Then test what happens if the assumption changes. This is exactly what reviewers ask in a research paper.</li></ol>
+<p>Use the <b>Payoff builder</b> below. Pick an example, change the cost, prices or customer numbers, and watch the calculation, the matrix and the game type update. Try the "loyal customers" example: when few customers switch, undercutting stops paying and the price war disappears.</p>`,
+      widget: "builder", widgetOpts: { preset: "coffee" },
+      formulas: [{ name: "Profit as a payoff", tex: R`u_i = (p_i - c)\,q_i(p_i, p_j)` }, { name: "Same game after a change of units", tex: R`u_i' = a\,u_i + b,\quad a > 0` }],
+      quiz: [
+        { q: "In the Boracay example, why is the cheaper resort's payoff 180 (thousand) when the other charges ₱5,000?", options: ["Margin ₱2,000 × 90 rooms = ₱180,000", "₱3,500 × 50 rooms", "₱5,000 − ₱3,500 = ₱1,500", "90 + 90"], a: 0, why: "₱3,500 − ₱1,500 = ₱2,000 margin, and it sells 90 rooms: 2,000 × 90 = 180,000." },
+        { q: "You rewrite every payoff in pesos instead of thousands of pesos (multiply by 1,000). The Nash equilibria…", options: ["Stay the same", "Change completely", "Disappear", "Become mixed"], a: 0, why: "Multiplying a player's payoffs by a positive number does not change which strategy is best." },
+        { q: "Which change can move a mixed equilibrium but leave the pure equilibria unchanged?", options: ["Changing a payoff from 2 to 3 while keeping the order", "Swapping two rows", "Adding a new player", "Changing the order of payoffs"], a: 0, why: "Pure equilibria depend only on the order of payoffs; mixed ones depend on the actual differences." },
+        { q: "A study estimates that 120 of 200 kicks to the left score when the goalie also dives left. The payoff in that cell is…", options: ["0.60", "120", "200", "0.40"], a: 0, why: "Probability of a goal = goals ÷ attempts = 120 ÷ 200 = 0.60." }
       ] },
     { id: "m1l3", title: "Rationality and common knowledge",
       body: R`<p>Classical game theory assumes players are <b>rational</b>: each chooses the strategy that gives the highest payoff, given what they believe others will do.</p>
@@ -88,9 +159,18 @@ $$u_i(s_i, s_{-i}) > u_i(s_i', s_{-i}) \quad \text{for all } s_{-i}$$
 <table class="payoff"><tr><th></th><th>Silent</th><th>Confess</th></tr>
 <tr><th>Silent</th><td>(−1, −1)</td><td>(−3, 0)</td></tr>
 <tr><th>Confess</th><td>(0, −3)</td><td>(−2, −2)</td></tr></table>
+<div class="derive"><h4>Where do −1, −3, 0 and −2 come from?</h4>
+<p>They are <b>years in prison</b>, written with a minus sign because fewer years is better. The prosecutor offers each suspect a deal:</p>
+<ul><li>Both stay silent: there is only evidence for a minor charge, so <b>1 year</b> each (−1).</li>
+<li>One confesses, the other stays silent: the confessor goes <b>free</b> (0); the silent one gets the full <b>3 years</b> (−3).</li>
+<li>Both confess: each gets a reduced <b>2 years</b> (−2).</li></ul></div>
 <p>Confess is dominant for both, so the outcome is (−2, −2), although (−1, −1) would be better for both. <b>Individual rationality leads to collective loss.</b></p>
 <p>Any game with this ranking of payoffs is a Prisoner's Dilemma. Using T = temptation, R = reward, P = punishment, S = sucker's payoff:</p>
 $$T > R > P > S \quad\text{and}\quad 2R > T + S$$
+<table class="tbl small"><tr><th>Example</th><th>T (temptation)</th><th>R (reward)</th><th>P (punishment)</th><th>S (sucker)</th></tr>
+<tr><td>Prisoners (years)</td><td>0</td><td>−1</td><td>−2</td><td>−3</td></tr>
+<tr><td>Coffee shops (₱ thousand)</td><td>9</td><td>8</td><td>6</td><td>3</td></tr>
+<tr><td>Boracay resorts (₱ thousand)</td><td>180</td><td>157.5</td><td>140</td><td>87.5</td></tr></table>
 <p>Price wars, arms races, overfishing and destinations undercutting each other's hotel rates all share this structure. Load the “Prisoner's Dilemma” preset below and confirm the highlighted cell.</p>`,
       widget: "matrix", widgetOpts: { preset: "pd" },
       formulas: [{ name: "Prisoner's Dilemma conditions", tex: R`T > R > P > S,\quad 2R > T+S` }],
@@ -153,7 +233,9 @@ $$BR_i(s_{-i}) = \arg\max_{s_i\in S_i} u_i(s_i, s_{-i})$$
 $$u_i(s_i^*, s_{-i}^*) \ge u_i(s_i, s_{-i}^*) \quad \forall i,\ \forall s_i \in S_i$$
 <p>In words: <b>no player can gain by changing strategy alone</b>. In a matrix, a Nash equilibrium is a cell where <b>both</b> payoffs are underlined.</p>
 <p>John Nash proved in 1950 that every finite game has at least one equilibrium (possibly in mixed strategies), and he shared the 1994 Nobel Prize in Economics for this work.</p>
-<p>Use the explorer: cells with a ★ are pure-strategy Nash equilibria. Try the presets and edit payoffs until a new equilibrium appears.</p>`,
+<p>Use the explorer: cells with a ★ are pure-strategy Nash equilibria. Try the presets and edit payoffs until a new equilibrium appears.</p>
+<div class="derive"><h4>Reading the Chicken numbers</h4>
+<p>Two drivers race toward each other. The payoffs are <b>points of pride</b>, a ranking rather than money: both swerve = 0 (nothing changes); go straight while the other swerves = +1 (respect) and the one who swerved gets −1 (embarrassment); both go straight = −10 (a crash). Only the order matters for the ★ cells: −10 could be −100 and the equilibria would be the same.</p></div>`,
       widget: "matrix", widgetOpts: { preset: "chicken" },
       formulas: [{ name: "Nash equilibrium", tex: R`u_i(s_i^*,s_{-i}^*) \ge u_i(s_i,s_{-i}^*)\ \ \forall i,\forall s_i` }],
       quiz: [
@@ -170,6 +252,9 @@ $$u_i(s_i^*, s_{-i}^*) \ge u_i(s_i, s_{-i}^*) \quad \forall i,\ \forall s_i \in 
 <table class="payoff"><tr><th></th><th>Stag</th><th>Hare</th></tr>
 <tr><th>Stag</th><td>(4, 4)</td><td>(0, 3)</td></tr>
 <tr><th>Hare</th><td>(3, 0)</td><td>(3, 3)</td></tr></table>
+<div class="derive"><h4>Where these numbers come from</h4>
+<p><b>Battle of the Sexes:</b> rankings. Together at my favourite event = 2, together at the other's favourite = 1, apart = 0.</p>
+<p><b>Stag Hunt:</b> kilograms of meat. A stag gives 8 kg but needs both hunters, so 4 kg each. A hare gives 3 kg and can be caught alone. Chase the stag alone and it escapes: 0 kg.</p></div>
 <p>In the Stag Hunt, (Stag, Stag) is <b>payoff-dominant</b> (best for all) while (Hare, Hare) is <b>risk-dominant</b> (safer). Thomas Schelling's <b>focal points</b> explain how culture, history or communication help players coordinate: for example, two destinations both choosing the same festival week.</p>`,
       formulas: [{ name: "Risk dominance (2×2, symmetric)", tex: R`(H,H) \text{ risk-dominates if } (u_{HH}-u_{SH})^2 > (u_{SS}-u_{HS})^2` }],
       quiz: [
@@ -244,6 +329,8 @@ $$1\cdot p = 2(1-p) \ \Rightarrow\ p^* = \tfrac23$$
 <table class="payoff"><tr><th>Kicker \ Goalie</th><th>Dive L</th><th>Dive R</th></tr>
 <tr><th>Kick L</th><td>0.60</td><td>0.95</td></tr>
 <tr><th>Kick R</th><td>0.90</td><td>0.70</td></tr></table>
+<div class="derive"><h4>Where do 0.60, 0.95, 0.90 and 0.70 come from?</h4>
+<p>From counting kicks. If, out of 200 kicks to the left when the goalie also dived left, 120 were goals, the probability is 120 ÷ 200 = 0.60. The same calculation gives 190/200 = 0.95, 180/200 = 0.90 and 140/200 = 0.70 for the other cells. These counts are illustrative; real studies use thousands of professional penalty kicks.</p></div>
 <p>The goalie dives left with probability $g$ so that the kicker is indifferent:</p>
 $$0.60g + 0.95(1-g) = 0.90g + 0.70(1-g) \Rightarrow g^* = \tfrac{0.25}{0.55} \approx 0.45$$
 <p>The kicker kicks left with probability $k$ so that the goalie is indifferent:</p>

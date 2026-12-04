@@ -220,6 +220,38 @@ var W = (function () {
   };
   function clonePreset(k) { return JSON.parse(JSON.stringify(PRESETS[k])); }
 
+  // Where each preset's numbers come from (shown under the table).
+  var PRESET_NOTES = {
+    price: "<b>Profit in thousand pesos per day</b> for two coffee shops. Each cup costs the shop ₱100, so the margin is ₱20 at ₱120 and ₱50 at ₱150. " +
+      "Customers per day: 300 each if both charge ₱120; 160 each if both charge ₱150; if one undercuts, the cheaper shop gets 450 and the dearer one only 60.<br>" +
+      "<table class='tbl small'><tr><th>Cell</th><th>Shop A</th><th>Shop B</th></tr>" +
+      "<tr><td>₱120 / ₱120</td><td>20 × 300 = 6,000</td><td>20 × 300 = 6,000</td></tr>" +
+      "<tr><td>₱120 / ₱150</td><td>20 × 450 = 9,000</td><td>50 × 60 = 3,000</td></tr>" +
+      "<tr><td>₱150 / ₱120</td><td>50 × 60 = 3,000</td><td>20 × 450 = 9,000</td></tr>" +
+      "<tr><td>₱150 / ₱150</td><td>50 × 160 = 8,000</td><td>50 × 160 = 8,000</td></tr></table>" +
+      "The customer numbers are an illustrative assumption; in a real study they come from sales records, a survey or a demand model. Build your own in the <b>Payoff builder</b> (Module 1, lesson 3).",
+    pd: "<b>Years in prison, written as negative numbers</b> because fewer years is better. The prosecutor's offer: if both stay silent, each gets 1 year on a minor charge (−1). " +
+      "If one confesses and the other stays silent, the confessor goes free (0) and the silent one gets 3 years (−3). If both confess, each gets a reduced 2 years (−2). " +
+      "Any numbers with the same order T &gt; R &gt; P &gt; S (0 &gt; −1 &gt; −2 &gt; −3) give the same game.",
+    stag: "<b>Kilograms of meat.</b> A stag gives 8 kg but needs both hunters, so each gets 4. A hare gives 3 kg and can be caught alone. " +
+      "If you chase the stag while your partner goes for a hare, the stag escapes and you get 0; your partner still has 3.",
+    chicken: "<b>Points of pride (a ranking, not money).</b> If both swerve nothing changes (0). Going straight while the other swerves wins respect (+1) and the swerver is embarrassed (−1). " +
+      "A crash is a disaster (−10). The exact −10 does not matter for the pure equilibria, only that it is much worse than swerving.",
+    bos: "<b>Rankings of satisfaction.</b> Each friend ranks: together at my favourite place = 2, together at the other's favourite = 1, apart = 0. " +
+      "Only the order matters for the pure equilibria; try 3, 1, 0 and you will see the same ★ cells but a different mixed equilibrium.",
+    pennies: "<b>Win or lose one peso.</b> The row player wins ₱1 if the coins match and pays ₱1 if they differ, so every cell adds up to zero.",
+    penalty: "<b>Probability of a goal</b>, estimated from counts. Example: of 200 kicks aimed left when the goalie dived left, 120 were goals (0.60). Kick L / Dive R: 190 of 200 (0.95); Kick R / Dive L: 180 of 200 (0.90); Kick R / Dive R: 140 of 200 (0.70). The goalie's payoff is 1 minus the goal probability. Counts are illustrative; real studies use thousands of professional kicks.",
+    harmony: "<b>Profit in thousand pesos</b> for two partners. Cooperating gives 4 each; if one defects it earns only 3 (or 2 for the other); both defecting gives 1 each. Cooperation is best whatever the other does, so there is no dilemma."
+  };
+  function whyBox(html, title) {
+    var d = h("details", { class: "numsrc" });
+    d.appendChild(h("summary", null, title || "ⓘ Where do these numbers come from?"));
+    var body = h("div", { class: "whybody" }, html);
+    d.appendChild(body);
+    d.setBody = function (x) { body.innerHTML = x; };
+    return d;
+  }
+
   // ---------- widget: payoff matrix explorer ----------
   function matrix(el, o) {
     var g = clonePreset(o.preset || "pd");
@@ -228,11 +260,13 @@ var W = (function () {
       if (k === "penalty") return;
       var op = h("option", { value: k }, PRESETS[k].name); if (k === (o.preset || "pd")) op.selected = true; sel.appendChild(op);
     });
-    sel.addEventListener("change", function () { g = clonePreset(sel.value); build(); });
+    var why = whyBox("");
+    sel.addEventListener("change", function () { g = clonePreset(sel.value); why.setBody(PRESET_NOTES[sel.value] || ""); build(); });
     var box = h("div"), info = h("div", { class: "winfo" });
     el.appendChild(h("div", { class: "wrow" }, "<span>Preset:</span>")).appendChild(sel);
     var scrollBox = h("div", { class: "scroll" }); scrollBox.appendChild(box);
     el.appendChild(scrollBox); el.appendChild(info);
+    why.setBody(PRESET_NOTES[o.preset || "pd"] || ""); el.appendChild(why);
     function build() {
       box.innerHTML = "";
       var t = h("table", { class: "mx" });
@@ -280,6 +314,7 @@ var W = (function () {
     var sq = slider("Column player's probability of " + g.c[0] + " (q)", 0, 1, 0.01, q, function (v) { q = v; draw(); });
     el.appendChild(h("div", { class: "wtitle" }, g.name));
     el.appendChild(chartBox); el.appendChild(sq); el.appendChild(info);
+    if (PRESET_NOTES[o.preset || "bos"]) el.appendChild(whyBox(PRESET_NOTES[o.preset || "bos"]));
     function draw() {
       var r = analyze(g.A, g.B);
       var pts1 = [], pts2 = [];
@@ -671,13 +706,100 @@ var W = (function () {
     draw();
   }
 
-  var REG = { matrix: matrix, mixed: mixed, zerosum: zerosum, tree: tree, cournot: cournot, grim: grim, tournament: tournament,
+  // ---------- widget: payoff builder (profit = margin × customers) ----------
+  var BUILD = {
+    coffee: { name: "Coffee shops (the app's pricing game)", unit: "₱ thousand per day", div: 1000, item: "cup", cost: 100, lo: 120, hi: 150,
+      qLL: 300, qHH: 160, qCheap: 450, qDear: 60 },
+    resort: { name: "Two Boracay resorts (100 rooms each)", unit: "₱ thousand per night", div: 1000, item: "room-night", cost: 1500, lo: 3500, hi: 5000,
+      qLL: 70, qHH: 45, qCheap: 90, qDear: 25 },
+    loyal: { name: "Coffee shops with loyal customers", unit: "₱ thousand per day", div: 1000, item: "cup", cost: 100, lo: 120, hi: 150,
+      qLL: 300, qHH: 160, qCheap: 330, qDear: 250 },
+    sari: { name: "Sari-sari stores selling load", unit: "₱ per day", div: 1, item: "₱100 load", cost: 95, lo: 98, hi: 100,
+      qLL: 30, qHH: 25, qCheap: 45, qDear: 8 }
+  };
+  function builder(el, o) {
+    var key = o.preset || "coffee", g = JSON.parse(JSON.stringify(BUILD[key]));
+    var sel = h("select", { class: "sel" });
+    Object.keys(BUILD).forEach(function (k) { var op = h("option", { value: k }, BUILD[k].name); if (k === key) op.selected = true; sel.appendChild(op); });
+    var form = h("div", { class: "vgrid" }), out = h("div"), info = h("div", { class: "winfo" });
+    el.appendChild(h("div", { class: "wrow" }, "<span>Example:</span>")).appendChild(sel);
+    el.appendChild(h("div", { class: "wtitle" }, "Step 1–2: costs, prices and customers (edit any value)"));
+    el.appendChild(form); el.appendChild(h("div", { class: "wtitle" }, "Step 3: profit = (price − cost) × customers"));
+    el.appendChild(out); el.appendChild(info);
+    var FIELDS = [["cost", "Cost per unit (₱)"], ["lo", "Low price (₱)"], ["hi", "High price (₱)"],
+      ["qLL", "Customers each, both low"], ["qHH", "Customers each, both high"], ["qCheap", "Customers of the cheaper one"], ["qDear", "Customers of the dearer one"]];
+    function buildForm() {
+      form.innerHTML = "";
+      FIELDS.forEach(function (f) {
+        var cell = h("label", { class: "vcell" }, "<span>" + f[1] + "</span>");
+        cell.appendChild(numInput(g[f[0]], function (x) { g[f[0]] = x; draw(); }));
+        form.appendChild(cell);
+      });
+    }
+    sel.addEventListener("change", function () { key = sel.value; g = JSON.parse(JSON.stringify(BUILD[key])); buildForm(); draw(); });
+    function money(x) { return "₱" + Math.round(x).toLocaleString("en-US"); }
+    function draw() {
+      var mL = g.lo - g.cost, mH = g.hi - g.cost;
+      var LL = mL * g.qLL, HH = mH * g.qHH, CH = mL * g.qCheap, DE = mH * g.qDear;
+      var u = function (x) { return fmt(x / g.div, 2); };
+      var calc = "<div class='scroll'><table class='tbl small'><tr><th>A's price / B's price</th><th>Shop A's profit</th><th>Shop B's profit</th></tr>" +
+        "<tr><td>Low / Low</td><td>(" + g.lo + "−" + g.cost + ") × " + g.qLL + " = " + money(LL) + "</td><td>(" + g.lo + "−" + g.cost + ") × " + g.qLL + " = " + money(LL) + "</td></tr>" +
+        "<tr><td>Low / High</td><td>(" + g.lo + "−" + g.cost + ") × " + g.qCheap + " = " + money(CH) + "</td><td>(" + g.hi + "−" + g.cost + ") × " + g.qDear + " = " + money(DE) + "</td></tr>" +
+        "<tr><td>High / Low</td><td>(" + g.hi + "−" + g.cost + ") × " + g.qDear + " = " + money(DE) + "</td><td>(" + g.lo + "−" + g.cost + ") × " + g.qCheap + " = " + money(CH) + "</td></tr>" +
+        "<tr><td>High / High</td><td>(" + g.hi + "−" + g.cost + ") × " + g.qHH + " = " + money(HH) + "</td><td>(" + g.hi + "−" + g.cost + ") × " + g.qHH + " = " + money(HH) + "</td></tr></table></div>";
+      var A = [[LL, CH], [DE, HH]], Bm = [[LL, DE], [CH, HH]];
+      var r = analyze(A, Bm), names = ["₱" + g.lo, "₱" + g.hi];
+      var t = "<div class='wtitle'>Step 4: the payoff matrix (" + g.unit + ")</div><table class='mx static'><tr><th></th><th>B: " + names[0] + "</th><th>B: " + names[1] + "</th></tr>";
+      for (var i = 0; i < 2; i++) {
+        t += "<tr><th>A: " + names[i] + "</th>";
+        for (var j = 0; j < 2; j++) {
+          var ne = r.brR[i][j] && r.brC[i][j];
+          t += "<td class='" + (ne ? "ne" : "") + "'><span class='" + (r.brR[i][j] ? "br" : "") + "'>" + u(A[i][j]) + "</span>, <span class='" + (r.brC[i][j] ? "br" : "") + "'>" + u(Bm[i][j]) + "</span>" + (ne ? " ★" : "") + "</td>";
+        }
+        t += "</tr>";
+      }
+      out.innerHTML = calc + t + "</table>";
+      // classify with T, R, P, S where "cooperate" = keep the high price
+      var Rr = HH, T = CH, P = LL, S = DE, type, story;
+      var ccBR = Rr >= T, ddBR = P >= S;
+      if (!ccBR && ddBR) {
+        type = Rr > P ? "Prisoner's Dilemma (price war)" : "Deadlock";
+        story = Rr > P ? "Undercutting pays more whatever the rival does, so both cut to " + names[0] + " and each earns " + u(P) + " instead of " + u(Rr) + "." : "Low prices are better for both here.";
+      } else if (ccBR && !ddBR) { type = "Harmony"; story = "Keeping the high price is best whatever the rival does: customers do not switch enough to make undercutting worthwhile."; }
+      else if (ccBR && ddBR) { type = "Stag Hunt (coordination)"; story = "Both matching the rival's price are equilibria: high/high is better, low/low is safer."; }
+      else { type = "Chicken (anti-coordination)"; story = "Each prefers the opposite of the rival's price."; }
+      info.innerHTML = "Ranking: T (you undercut) = " + u(T) + ", R (both high) = " + u(Rr) + ", P (both low) = " + u(P) + ", S (you are undercut) = " + u(S) + ".<br><b>Game type: " + type + ".</b> " + story +
+        "<br><span class='muted'>Coloured numbers are best responses; ★ marks a Nash equilibrium. Try changing the customers of the cheaper shop and watch the game type change.</span>";
+    }
+    buildForm(); draw();
+  }
+
+  // Where the default values of the other tools come from.
+  var WHY = {
+    zerosum: "The four numbers are example amounts (for instance pesos or points) that the column player pays the row player: a = 3, b = −1, c = −2, d = 1. They were chosen so that there is <b>no saddle point</b>, so you can see why mixing is needed. Make one row better in both columns (for example a = 3, b = 2) to create a saddle point.",
+    tree: "Payoffs in million pesos per year, written (entrant, incumbent). <b>Out</b>: the entrant earns 0 and the incumbent keeps its monopoly profit of 4. <b>In → Accommodate</b>: the market is shared, 2 each. <b>In → Fight</b>: a price war; the entrant loses its entry cost (−1) and the incumbent's profit falls to 1. Because 1 &lt; 2, fighting hurts the incumbent too, so the threat is not credible. Edit the numbers below the tree to test other cases.",
+    cournot: "<b>a = 100</b> is the highest price buyers would pay (when nothing is sold), and each extra unit on the market lowers the price by ₱1: P = 100 − (q₁ + q₂). <b>c = 10</b> is the cost of making one unit. With these values each firm sells (a − c)/3 = 30 units at a price of (a + 2c)/3 = ₱40 and earns (a − c)²/9 = ₱900. Round numbers were chosen so you can check the formulas by hand.",
+    grim: "<b>T = 5, R = 3, P = 1</b> are the standard payoffs from Robert Axelrod's tournaments (with S = 0). <b>δ = 0.6</b> means a payoff tomorrow is worth 60% of the same payoff today, for example because there is a 60% chance the relationship continues. Cooperation is sustainable when δ ≥ (T − R)/(T − P) = 0.5.",
+    tournament: "Axelrod's original payoffs: <b>T = 5</b> (temptation: defect while the other cooperates), <b>R = 3</b> (reward for mutual cooperation), <b>P = 1</b> (punishment for mutual defection), <b>S = 0</b> (sucker's payoff). They satisfy T &gt; R &gt; P &gt; S and 2R &gt; T + S.",
+    replicator: "<b>V = 4</b> is the value of the resource being contested (for example food or a territory) and <b>C = 10</b> is the cost of being injured in a fight. Because C &gt; V, a population of only Hawks cannot last; the stable share of Hawks is V/C = 0.4. Set V above C to see Hawks take over.",
+    bayes: "<b>μ = 0.5</b>: before seeing anything, the entrant thinks the incumbent is equally likely to be Strong or Weak. Entering against a Strong incumbent loses <b>−1</b> (for example ₱1 million); against a Weak one it earns <b>+2</b>. Staying out earns 0. Entry pays while μ ≤ 2/(2 + 1) = 2/3.",
+    signal: "Example values in thousand pesos per month: the High-ability wage is <b>10</b> above the Low wage. Each unit of education (say, a semester) costs a Low type <b>2</b> and a High type <b>1</b>, because study is harder for the Low type. A separating standard must lie between 10/2 = 5 and 10/1 = 10; the default e* = 6 is inside that range.",
+    shapley: "Three partners (for example three resorts doing joint marketing). Alone, each earns <b>0</b> extra. Pairs earn <b>60</b> (1 and 2), <b>50</b> (1 and 3) and <b>40</b> (2 and 3); all three together earn <b>90</b> (thousand pesos). The values were chosen so the players differ in importance and the Shapley value (35, 30, 25) can be checked by hand.",
+    bargain: "A deal worth <b>P = 100</b> (for example ₱100,000) is split between two parties. If talks fail, player 1 can get <b>20</b> elsewhere and player 2 gets <b>0</b>. With equal bargaining power (β = 0.5), each gets their outside option plus half the rest: 60 and 40.",
+    auction: "No fixed numbers here: each bidder's value is drawn at random between 0 and 1, where 1 is the highest value anyone could place on the item. The simulation repeats 4,000 auctions to estimate average revenue.",
+    coop: "Monthly profits in thousand pesos for two destinations. <b>B = 10</b>: what each earns without a joint campaign. <b>g = 8</b>: extra visitors' profit from a joint campaign; if both contribute each gains g, if only one contributes the campaign is weaker and each gains g/2. <b>k = 2</b>: each contributor's cost. <b>s = 3</b>: business a non-contributor steals from its partner. So R = B + g − k, T = B + g/2 + s, S = B + g/2 − k − s and P = B."
+  };
+
+  var REG = { builder: builder, matrix: matrix, mixed: mixed, zerosum: zerosum, tree: tree, cournot: cournot, grim: grim, tournament: tournament,
     replicator: replicator, bayes: bayes, signal: signal, shapley: shapley, bargain: bargain, auction: auction, coop: coop };
 
   return {
     mount: function (name, el, opts) {
       if (!REG[name]) return;
-      try { REG[name](el, opts || {}); } catch (e) { el.innerHTML = "<p class='bad'>This interactive part could not load: " + e.message + "</p>"; }
+      try {
+        REG[name](el, opts || {});
+        if (WHY[name]) el.appendChild(whyBox(WHY[name], "ⓘ Where do the default numbers come from?"));
+      } catch (e) { el.innerHTML = "<p class='bad'>This interactive part could not load: " + e.message + "</p>"; }
     },
     lineChart: lineChart, barChart: barChart, h: h, fmt: fmt
   };
