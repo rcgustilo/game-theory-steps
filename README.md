@@ -1,12 +1,17 @@
 # Game Theory Steps
 
-An offline Android app for learning game theory at a slow, steady pace.
+An offline Android course that takes an average learner from the basics of game theory to advanced topics, at a slow, steady pace.
 
-- **13 modules, 53 short lessons**, running from foundations through Nash equilibrium, mixed strategies, zero-sum, sequential, competition models, repeated games, incomplete information, evolutionary and cooperative games, auctions and mechanism design, to applications (tourism coopetition and education).
-- **Formulas** are typeset with KaTeX. The Formulas tab collects every formula into a searchable study sheet.
-- **15 interactive tools**: a payoff builder (profit = margin × customers), a payoff-matrix explorer, mixed-strategy and zero-sum charts, a backward-induction game tree, Cournot/Stackelberg charts, a repeated Prisoner's Dilemma tournament, replicator dynamics, Bayesian entry, Spence signalling, a Shapley value and core calculator, Nash bargaining, an auction simulator, and a coopetition model.
-- **Where the numbers come from**: every payoff table and tool has an "ⓘ Where do these numbers come from?" note with its derivation, and Module 1 has a lesson with worked examples (prices and profits, tricycle passengers, penalty-kick data, rankings).
-- **Quizzes** follow every lesson; a lesson is complete when every question has been answered correctly.
-- **Progress tracking** covers a completion ring, a day streak, a daily goal, per-module charts, a 14-day activity chart, quiz accuracy, and a list of lessons worth reviewing.
+- **4 levels, 16 modules, 65 short lessons**
+  - **Beginner** (modules 1–6): what a game is, dominance, Nash equilibrium, mixed strategies, zero-sum and sequential games.
+  - **Intermediate** (7–12): Cournot, Bertrand and Stackelberg competition, repeated games, incomplete information, evolutionary and cooperative games, auctions and mechanism design.
+  - **Advanced** (13–15): correlated equilibrium, trembling-hand perfection, why equilibria exist and how computers find them, information sets, perfect Bayesian equilibrium, reputation, cheap talk and Bayesian persuasion, Rubinstein bargaining, stable matching, congestion games and Braess's paradox, network games.
+  - **Capstone** (16): applications, building your own model, and a review of the whole course.
+- **Every lesson** has an "In plain words" summary, a worked example with its numbers explained, a chart in many examples, discussion questions with model answers, and a quiz.
+- **Every formula** is explained in plain words: what it means, what each symbol is, and a small example (in the lesson and on the Formulas tab).
+- **20 interactive tools** in the Lab tab, each with an "ⓘ Where do the default numbers come from?" note.
+- **Progress tracking**: completion ring, day streak, daily goal, charts per module, quiz accuracy, and lessons worth reviewing.
 
-The app's content lives in `app/src/main/assets/web`. GitHub Actions builds the APK; download it from the **Releases** page.
+Companion apps: **Strategic Chaos Steps** (what happens when players learn: cycles, chaos and control) and **Chaos Theory Steps** (the mathematics of chaos).
+
+The app lives in `app/src/main/assets/web`. GitHub Actions builds the APK; download it from the **Releases** page.
