@@ -283,7 +283,7 @@
 
     var c1 = h("div", { class: "card" });
     c1.appendChild(h("h3", null, "Lessons completed per module"));
-    c1.appendChild(W.barChart({ cats: MODULES.map(function (m, i) { return String(i + 1); }), series: [{ name: "Done", values: MODULES.map(moduleDone), color: "var(--c3)" }, { name: "Remaining", values: MODULES.map(function (m) { return m.lessons.length - moduleDone(m); }), color: "var(--chip)" }], yMax: 4, height: 200, labels: false }));
+    c1.appendChild(W.barChart({ cats: MODULES.map(function (m, i) { return String(i + 1); }), series: [{ name: "Done", values: MODULES.map(moduleDone), color: "var(--c3)" }, { name: "Remaining", values: MODULES.map(function (m) { return m.lessons.length - moduleDone(m); }), color: "var(--chip)" }], yMax: Math.max.apply(null, MODULES.map(function (m) { return m.lessons.length; })), height: 200, labels: false }));
     var key = MODULES.map(function (m, i) { return (i + 1) + " " + m.title; }).join(" · ");
     c1.appendChild(h("div", { class: "muted small" }, key));
     app.appendChild(c1);
@@ -341,7 +341,7 @@
       save(); document.body.removeChild(ov); render();
     };
     rr.appendChild(rb); sh.appendChild(rr);
-    sh.appendChild(h("p", { class: "muted small" }, "Game Theory Steps · 13 modules, 52 lessons. Progress is saved on this device. Formulas rendered with KaTeX (MIT licence)."));
+    sh.appendChild(h("p", { class: "muted small" }, "Game Theory Steps · 13 modules, 53 lessons. Progress is saved on this device. Formulas rendered with KaTeX (MIT licence)."));
     var close = h("button", { class: "btn block" }, "Done"); close.onclick = function () { document.body.removeChild(ov); render(); };
     sh.appendChild(close);
     ov.appendChild(sh); ov.onclick = function (e) { if (e.target === ov) { document.body.removeChild(ov); render(); } };

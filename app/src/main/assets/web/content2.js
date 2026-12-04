@@ -335,7 +335,7 @@ $$u_i = \frac{r}{n}\sum_{j=1}^{n} e_j - c\,e_i$$
       body: R`<p>A clear recipe for a game-theory research paper:</p>
 <ol><li><b>Define the players</b> and justify why they act strategically (e.g. two destinations, a DMO and hotels).</li>
 <li><b>Specify strategies</b> (discrete like Cooperate/Compete, or continuous like price or effort).</li>
-<li><b>Write payoff functions</b> with clear parameters. Ground them in data where possible (visitor arrivals, costs, survey-based weights; AHP can supply weights).</li>
+<li><b>Write payoff functions</b> with clear parameters. Ground them in data where possible (visitor arrivals, costs, survey-based weights; AHP can supply weights). For every number, state whether it comes from data, a formula or an assumption, as in Module 1, lesson 3 ("Where do payoff numbers come from?"), and test how the results change when the assumptions change.</li>
 <li><b>Choose timing and information</b>: simultaneous, sequential, repeated, complete or incomplete.</li>
 <li><b>Pick the solution concept</b>: NE, SPE, Bayesian NE, ESS, core or Shapley.</li>
 <li><b>Solve</b> analytically, then <b>comparative statics</b>: how does the equilibrium change with each parameter, e.g. $\partial q^*/\partial c$?</li>
