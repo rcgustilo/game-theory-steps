@@ -67,7 +67,7 @@ EXTRAS.m8l1 = {
 <li>…all the way back to month 1.</li></ul>
 <p>In real life, cooperation often lasts until near the end and then breaks down. This is called the <b>end-game effect</b>: employees who have resigned, outgoing officials, the last week of a group project. Uncertainty about the end, or reputations that carry over to the next job, keep cooperation alive.</p>` }],
   disc: [
-    { q: "Why do experiments show people cooperating in finitely repeated Prisoner's Dilemmas anyway?", a: "Some people value cooperation itself, and others know this, so cooperating early can pay until close to the end. A small doubt about others' rationality is enough (Module 14 explains this with reputation)." },
+    { q: "Why do experiments show people cooperating in finitely repeated Prisoner's Dilemmas anyway?", a: "Some people value cooperation itself, and others know this, so cooperating early can pay until close to the end. A small doubt about others' rationality is enough (Module 15 explains this with reputation)." },
     { q: "How can an organization reduce the end-game effect?", a: "Do not announce a fixed end, pay bonuses at the end, give references that matter for the next job, or keep relationships going after the contract." }
   ]
 };
@@ -277,7 +277,7 @@ EXTRAS.m11l4 = {
 <p>If the seller bargains better (β = 0.75), the seller gets 75% of the gain: price ₱55,000. Improving your walk-away option is the surest way to improve your deal.</p>` }],
   disc: [
     { q: "Why does a better outside option strengthen your bargaining position?", a: "Because the deal must give you at least what you get by walking away. Raising that floor moves the whole split in your favour." },
-    { q: "What else, besides outside options, can affect bargaining power?", a: "Patience (who can wait longer, see Module 15), information, deadlines, reputation, and how costly delay is to each side." }
+    { q: "What else, besides outside options, can affect bargaining power?", a: "Patience (who can wait longer, see Module 16), information, deadlines, reputation, and how costly delay is to each side." }
   ]
 };
 
@@ -331,7 +331,7 @@ EXTRAS.m12l4 = {
   ex: [{ t: "“I cut, you choose”", b: R`<p>Two siblings must share a cake fairly, and each wants more. The rule: one sibling cuts, the other chooses first.</p>
 <ul><li>The cutter knows the chooser will take the bigger piece, so the cutter's best move is to cut as evenly as possible.</li>
 <li>The chooser always gets at least half (in their own opinion).</li></ul>
-<p>Nobody needs to be honest or kind: the rule makes fairness the selfish choice. That is mechanism design in one sentence. The same thinking designs auctions, school admissions (Module 15) and tax systems.</p>` }],
+<p>Nobody needs to be honest or kind: the rule makes fairness the selfish choice. That is mechanism design in one sentence. The same thinking designs auctions, school admissions (Module 16) and tax systems.</p>` }],
   disc: [
     { q: "Design a rule for dividing household chores fairly between two people.", a: "One possibility: one person splits the chores into two lists, the other picks a list. Like cake cutting, the splitter has an incentive to make the lists equally burdensome." },
     { q: "Why is mechanism design called “reverse game theory”?", a: "Ordinary game theory starts with the rules and predicts the outcome. Mechanism design starts with the desired outcome and works backwards to the rules." }

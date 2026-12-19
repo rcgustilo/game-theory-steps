@@ -293,7 +293,7 @@ EXTRAS.m6l1 = {
 <p>Drawn as a tree: one node for A with two branches; at the end of “Launch”, a node for B with two branches; payoffs at the four endings. B moves second and sees A's choice, so this is a game of <b>perfect information</b>.</p>` }],
   disc: [
     { q: "In the launch game, what will B do if A launches, and so what should A do?", a: "B copies (1 is better than 0). Knowing that, A compares Launch, which gives 2, with Don't launch, which gives 0, and launches. This is backward induction, the next lesson." },
-    { q: "What changes if B cannot see whether A launched before deciding?", a: "Then B's two nodes become one information set, and the game is really simultaneous. Module 14 deals with such games." }
+    { q: "What changes if B cannot see whether A launched before deciding?", a: "Then B's two nodes become one information set, and the game is really simultaneous. Module 15 deals with such games." }
   ]
 };
 
