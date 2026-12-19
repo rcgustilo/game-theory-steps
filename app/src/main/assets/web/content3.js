@@ -37,7 +37,7 @@ MODULES.push({
 <table class="tbl"><tr><th>Refinement</th><th>What it rules out</th><th>Where you met it</th></tr>
 <tr><td>Subgame perfection</td><td>Empty threats in game trees</td><td>Module 6</td></tr>
 <tr><td>Trembling-hand perfection</td><td>Equilibria that use weakly dominated strategies or break after a small mistake</td><td>This lesson</td></tr>
-<tr><td>Perfect Bayesian equilibrium</td><td>Unreasonable beliefs after surprises</td><td>Module 14</td></tr></table>
+<tr><td>Perfect Bayesian equilibrium</td><td>Unreasonable beliefs after surprises</td><td>Module 15</td></tr></table>
 <p class="tip">Rule of thumb: in two-player games, the trembling-hand perfect equilibria are exactly the Nash equilibria in which neither player uses a weakly dominated strategy.</p>`,
       formulas: [{ name: "Perturbed (trembling) strategy", tex: R`\sigma_i^\varepsilon = (1-\varepsilon)\,\sigma_i + \varepsilon\,\tau_i,\quad \tau_i \text{ fully mixed}` }],
       quiz: [
@@ -167,7 +167,7 @@ MODULES.push({
 <p>The first offer is accepted immediately. With no fixed end, Rubinstein showed the unique subgame-perfect outcome is an immediate agreement where player 1 gets</p>
 $$x_1 = \frac{1-\delta_2}{1-\delta_1\delta_2},\qquad x_2 = 1 - x_1$$
 <p>With $\delta_1 = \delta_2 = 0.9$: $x_1 = 0.1/0.19 \approx 0.526$. The first mover gets a little more, and as both become very patient the split approaches 50–50.</p>
-<p class="key">Two lessons for real negotiations: <b>patience is power</b> (the more patient side gets more), and <b>delay is waste</b> (rational players agree at once). Real strikes and long negotiations usually mean someone has private information (Module 14).</p>`,
+<p class="key">Two lessons for real negotiations: <b>patience is power</b> (the more patient side gets more), and <b>delay is waste</b> (rational players agree at once). Real strikes and long negotiations usually mean someone has private information (Module 15).</p>`,
       widget: "adv_rubinstein", labName: "Rubinstein bargaining: patience is power",
       formulas: [{ name: "Rubinstein split", tex: R`x_1=\frac{1-\delta_2}{1-\delta_1\delta_2},\qquad x_2=\frac{\delta_2(1-\delta_1)}{1-\delta_1\delta_2}` }],
       quiz: [

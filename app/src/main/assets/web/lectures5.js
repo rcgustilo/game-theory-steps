@@ -91,7 +91,7 @@ LECTURES.a1l2 = R`
 <table class="tbl"><tr><th>Refinement</th><th>What it rules out</th><th>Where you met it</th></tr>
 <tr><td>Subgame perfection</td><td>Empty threats in game trees</td><td>Module 6</td></tr>
 <tr><td>Trembling-hand perfection</td><td>Equilibria that use weakly dominated strategies or break after a small mistake</td><td>This lesson</td></tr>
-<tr><td>Perfect Bayesian equilibrium</td><td>Unreasonable beliefs after surprises</td><td>Module 14</td></tr></table>
+<tr><td>Perfect Bayesian equilibrium</td><td>Unreasonable beliefs after surprises</td><td>Module 15</td></tr></table>
 <p class="tip">Rule of thumb: in two-player games, the trembling-hand perfect equilibria are exactly the Nash equilibria in which neither player uses a weakly dominated strategy.</p>
 <p>So a quick check: if an equilibrium uses a strategy that is never better and sometimes worse than another, throw it out.</p>
 <div class="derive"><h4>Key points</h4>
@@ -397,7 +397,7 @@ $$x_1 = \frac{1-\delta_2}{1-\delta_1\delta_2},\qquad x_2 = 1 - x_1$$
 <p>$\delta_1 = \delta_2 = 0.9$: $x_1 = \dfrac{1 - 0.9}{1 - 0.81} = \dfrac{0.1}{0.19} \approx 0.526$. Player 1 gets about 53%, player 2 about 47%.</p>
 <p>$\delta_1 = 0.9$, $\delta_2 = 0.95$ (player 2 more patient): $x_1 = \dfrac{0.05}{1 - 0.855} = \dfrac{0.05}{0.145} \approx 0.345$. Player 1's share falls to about 34%.</p>
 <p>$\delta_1 = \delta_2 = 0.99$ (both very patient): $x_1 = 1/1.99 \approx 0.503$. Almost 50–50.</p></div>
-<p class="key">Two lessons for real negotiations: <b>patience is power</b> (the more patient side gets more), and <b>delay is waste</b> (rational players agree at once). Real strikes and long negotiations usually mean someone has private information (Module 14).</p>
+<p class="key">Two lessons for real negotiations: <b>patience is power</b> (the more patient side gets more), and <b>delay is waste</b> (rational players agree at once). Real strikes and long negotiations usually mean someone has private information (Module 15).</p>
 <div class="derive"><h4>Key points</h4>
 <ul><li>Rubinstein bargaining: alternating offers; waiting shrinks the value by $\delta$ each round.</li>
 <li>Each offer gives the other exactly what they would get by waiting.</li>
@@ -695,10 +695,13 @@ LECTURES.m13l4 = R`
 <tr><td>Large populations, learning</td><td>ESS, replicator dynamics</td><td>10</td></tr>
 <tr><td>Binding agreements</td><td>Core, Shapley value, Nash bargaining</td><td>11</td></tr>
 <tr><td>Designing rules</td><td>Auctions, mechanism design</td><td>12</td></tr>
-<tr><td>Several equilibria, a shared signal, or "unreasonable" equilibria</td><td>Correlated equilibrium, refinements, computing equilibria</td><td>13</td></tr>
-<tr><td>Private information revealed over time</td><td>Perfect Bayesian equilibrium, reputation, cheap talk, persuasion</td><td>14</td></tr>
-<tr><td>Negotiation over time, matching, traffic and networks</td><td>Rubinstein bargaining, stable matching, potential games</td><td>15</td></tr>
-<tr><td>Writing your own research</td><td>Building a model, payoffs from data</td><td>16</td></tr></table>
+<tr><td>Shared resources, location, contests, hiring and incentives</td><td>Public goods and the commons, Hotelling, war of attrition and all-pay auctions, principal–agent</td><td>13</td></tr>
+<tr><td>Several equilibria, a shared signal, or "unreasonable" equilibria</td><td>Correlated equilibrium, refinements, computing equilibria</td><td>14</td></tr>
+<tr><td>Private information revealed over time</td><td>Perfect Bayesian equilibrium, reputation, cheap talk, persuasion</td><td>15</td></tr>
+<tr><td>Negotiation over time, matching, traffic and networks</td><td>Rubinstein bargaining, stable matching, potential games, network games</td><td>16</td></tr>
+<tr><td>Players who learn step by step (and may never settle)</td><td>Fictitious play, regret matching, Q-learning, cycles and chaos</td><td>17</td></tr>
+<tr><td>Real people who think only a few steps ahead or make noisy choices; group decisions</td><td>Level-k, quantal response equilibrium, voting rules and Arrow's theorem, winner's curse</td><td>18</td></tr>
+<tr><td>Writing your own research</td><td>Building a model, payoffs from data</td><td>19</td></tr></table>
 
 <h3>The most important formulas, on one page</h3>
 <table class="tbl small"><tr><th>Idea</th><th>Formula</th></tr>
@@ -711,7 +714,16 @@ LECTURES.m13l4 = R`
 <tr><td>Bayes' rule</td><td>$\Pr(\theta \mid m) = \frac{\Pr(m\mid\theta)\Pr(\theta)}{\Pr(m)}$</td></tr>
 <tr><td>Hawk–Dove</td><td>$x^* = V/C$</td></tr>
 <tr><td>Nash bargaining</td><td>$u_i = d_i + \frac{P - d_1 - d_2}{2}$</td></tr>
-<tr><td>First-price auction</td><td>$b(v) = \frac{n-1}{n}v$</td></tr></table>
+<tr><td>First-price auction</td><td>$b(v) = \frac{n-1}{n}v$</td></tr>
+<tr><td>Public goods (free-riding)</td><td>contribute nothing if $\frac{r}{n} < 1$</td></tr>
+<tr><td>Hotelling share</td><td>$s_A = \frac{x_A + x_B}{2}$</td></tr>
+<tr><td>Tullock contest</td><td>$x^* = \frac{(n-1)V}{n^2}$</td></tr>
+<tr><td>Optimal bonus</td><td>$b^* = \frac{1}{1 + rc\sigma^2}$</td></tr>
+<tr><td>Q-learning</td><td>$Q \leftarrow Q + \alpha(r - Q)$</td></tr>
+<tr><td>Learning stability (Cournot)</td><td>$\alpha(a-c) < 2$</td></tr>
+<tr><td>Logit choice / QRE</td><td>$\Pr(a) \propto e^{\lambda U(a)}$</td></tr>
+<tr><td>Level-k guess</td><td>$x_k = p^k \cdot 50$</td></tr>
+<tr><td>Winner's curse</td><td>$e\frac{n-1}{n+1}$</td></tr></table>
 
 <h3>Common mistakes to avoid</h3>
 <ul><li><b>Mixing up whose payoff is whose:</b> the row player's payoff is always first.</li>

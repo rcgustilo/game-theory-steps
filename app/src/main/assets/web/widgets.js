@@ -797,6 +797,7 @@ var W = (function () {
     mount: function (name, el, opts) {
       if (name.slice(0, 3) === "ch_" && window.W2) return W2.mount(name.slice(3), el, opts);
       if (name.slice(0, 4) === "adv_" && window.W3) return W3.mount(name.slice(4), el, opts);
+      if (name.slice(0, 3) === "nx_" && window.W4) return W4.mount(name.slice(3), el, opts);
       if (!REG[name]) return;
       try {
         REG[name](el, opts || {});
