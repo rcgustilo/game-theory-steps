@@ -28,6 +28,12 @@ var LEVELS = [
   MODULES.length = 0;
   out.forEach(function (m) { MODULES.push(m); });
 
+  // Full lectures (lectures*.js) replace the short lesson text when available.
+  var L = window.LECTURES || {};
+  MODULES.forEach(function (m) {
+    m.lessons.forEach(function (l) { if (L[l.id]) l.body = L[l.id]; });
+  });
+
   // Attach plain-language summaries, worked examples and discussion questions.
   var X = window.EXTRAS || {};
   MODULES.forEach(function (m) {
